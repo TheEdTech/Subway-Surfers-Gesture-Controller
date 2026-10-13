@@ -1,4 +1,4 @@
-# ?? Python Practice — Computer Vision Projects
+# Python Practice â€” Computer Vision Projects
 
 Two hand-tracking projects built with Python, MediaPipe and OpenCV that let you control games using gestures or your finger as a blade.
 
@@ -8,30 +8,30 @@ Two hand-tracking projects built with Python, MediaPipe and OpenCV that let you 
 
 | Project | File | Description |
 |---|---|---|
-| ?? Fruit Slice | `slice.py` | Webcam fruit-ninja game — swipe with your finger to slice fruits |
-| ?? Gesture Game Controller | `Subway_surfers_hand.py` | Control Subway Surfers with hand gestures |
+| Fruit Slice | `slice.py` | Webcam fruit-ninja game â€” swipe with your finger to slice fruits |
+| Gesture Game Controller | `Subway_surfers_hand.py` | Control Subway Surfers with hand gestures |
 
 ---
 
-## ?? Fruit Slice — Webcam Edition
+## Fruit Slice â€” Webcam Edition
 
 A hand-controlled **Fruit Ninja-style** game. Use your **index finger as a blade** through your webcam to slice flying fruits and dodge bombs.
 
 ### Features
-- ??? Webcam-based hand tracking — your index fingertip IS the blade
-- ?? 6 fruit types: Apple, Orange, Lemon, Watermelon, Plum, Strawberry
-- ?? Bombs — slice one and it is instant game over
-- ? Particle effects on every slice and explosion
-- ?? Combo multiplier — chain slices to build combos
-- ?? 3 lives — fruits that fall off screen cost a life
-- ?? Smooth blade trail rendered in real-time
-- ?? Live score, combo, and lives HUD
+- Webcam-based hand tracking â€” your index fingertip IS the blade
+- 6 fruit types: Apple, Orange, Lemon, Watermelon, Plum, Strawberry
+- Bombs â€” slice one and it is instant game over
+- Particle effects on every slice and explosion
+- Combo multiplier â€” chain slices to build combos
+- 3 lives â€” fruits that fall off screen cost a life
+- Smooth blade trail rendered in real-time
+- Live score, combo, and lives HUD
 
 ### How to Play
-1. Launch the game — your webcam will open automatically
+1. Launch the game â€” your webcam will open automatically
 2. Hold your **index finger up** in front of the camera
-3. **Swipe** through fruits to slice them — earn +10 points per fruit
-4. **Avoid bombs** — hitting one ends the game immediately
+3. **Swipe** through fruits to slice them â€” earn +10 points per fruit
+4. **Avoid bombs** â€” hitting one ends the game immediately
 5. Press **R** to restart after Game Over, **Escape** to quit
 
 ### Run
@@ -60,17 +60,17 @@ python slice.py
 
 ---
 
-## ?? Subway Surfers — Hand Gesture Controller
+## Subway Surfers â€” Hand Gesture Controller
 
-Control **Subway Surfers** entirely with your hand using a webcam. Move your hand to jump, roll, and dodge — pinch to control the cursor.
+Control **Subway Surfers** entirely with your hand using a webcam. Move your hand to jump, roll, and dodge â€” pinch to control the cursor.
 
 ### Features
-- ??? Real-time hand tracking via MediaPipe
-- ???????? Directional hand movement maps to arrow keys
-- ?? Pinch (thumb + index) to move the cursor
-- ?? Double pinch to double-click
-- ?? Visual HUD with real-time action display and zone indicators
-- ? Low-latency key injection via pyautogui
+- Real-time hand tracking via MediaPipe
+- Directional hand movement maps to arrow keys
+- Pinch (thumb + index) to move the cursor
+- Double pinch to double-click
+- Visual HUD with real-time action display and zone indicators
+- Low-latency key injection via pyautogui
 
 ### Run
 
@@ -87,8 +87,8 @@ python Subway_surfers_hand.py
 | Hand below center box | **Roll** (?) |
 | Hand left of center box | **Move Left** (?) |
 | Hand right of center box | **Move Right** (?) |
-| ?? Pinch (thumb + index close) | **Move cursor** |
-| ?? Double pinch | **Double click** |
+| Pinch (thumb + index close) | **Move cursor** |
+| Double pinch | **Double click** |
 
 ### Configuration
 
@@ -97,11 +97,11 @@ python Subway_surfers_hand.py
 | `smoothing` | `0.5` | Cursor smoothing (0 = instant, 1 = sluggish) |
 | `cooldown` | `0.5s` | Minimum time between key presses |
 | `double_click_window` | `0.4s` | Max gap between pinches for double-click |
-| `BOX_*` | 40–60% of frame | Center neutral zone boundaries |
+| `BOX_*` | 40â€“60% of frame | Center neutral zone boundaries |
 
 ---
 
-## ??? Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -113,7 +113,7 @@ python Subway_surfers_hand.py
 
 ---
 
-## ?? Notes
+## Notes
 
 - Works best with **good lighting** and a **plain background**
 - Make sure no other application is capturing the webcam before running
@@ -121,6 +121,6 @@ python Subway_surfers_hand.py
 
 ---
 
-## ?? License
+## License
 
-MIT License — feel free to use, modify, and share.
+MIT License â€” feel free to use, modify, and share.
