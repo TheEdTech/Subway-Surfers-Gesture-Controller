@@ -1,6 +1,6 @@
 # Python Practice — Computer Vision Projects
 
-Two hand-tracking projects built with Python, MediaPipe and OpenCV that let you control games using gestures or your finger as a blade.
+A collection of computer vision projects built with Python, MediaPipe and OpenCV — from gesture-controlled games to real-time eye-state detection with hardware integration.
 
 ---
 
@@ -10,6 +10,7 @@ Two hand-tracking projects built with Python, MediaPipe and OpenCV that let you 
 |---|---|---|
 | Fruit Slice | `slice.py` | Webcam fruit-ninja game — swipe with your finger to slice fruits |
 | Gesture Game Controller | `Subway_surfers_hand.py` | Control Subway Surfers with hand gestures |
+| SmartBlink Alert | `SmartBlink Alert/main.py` | AI drowsiness detector — triggers an ESP32 buzzer when eyes are closed for 3+ seconds |
 
 ---
 
@@ -101,14 +102,89 @@ python Subway_surfers_hand.py
 
 ---
 
+## SmartBlink Alert — AI Eye Drowsiness Detector
+
+A real-time **drowsiness detection system** that monitors your eyes via webcam and triggers a **hardware buzzer on an ESP32** when your eyes stay closed for 3 or more seconds. Built for driver safety and focus monitoring.
+
+### Features
+- Real-time face mesh tracking with MediaPipe (468 landmarks)
+- **Eye Aspect Ratio (EAR)** algorithm to detect open/closed state
+- Tracks both left and right eyes independently, averages the result
+- Configurable **EAR threshold** and **closure duration** before alarm
+- Sends serial commands (`OPEN` / `CLOSED`) to an **ESP32** over USB
+- ESP32 controls a **physical buzzer** — alarm activates at 3 s, resets on eyes open
+- Live HUD overlay: EAR value, eye state, closed timer, and buzzer status
+- Graceful reset when face is lost from frame
+
+### Hardware Required
+
+| Component | Details |
+|---|---|
+| ESP32 dev board | Any variant (e.g. ESP32-WROOM-32) |
+| Passive/active buzzer | Connected to ESP32 GPIO |
+| USB cable | For serial communication with PC |
+| Webcam | Any USB or built-in webcam |
+
+### Run
+
+```bash
+pip install opencv-python mediapipe pyserial
+```
+
+> Set `ESP32_PORT` in `main.py` to match your COM port (e.g. `COM3`, `/dev/ttyUSB0`).
+
+```bash
+python "SmartBlink Alert/main.py"
+```
+
+### Serial Test Utility
+
+Use `serial_test.py` to manually send `OPEN` / `CLOSED` commands to the ESP32 to verify your wiring and firmware before running the full system:
+
+```bash
+python "SmartBlink Alert/serial_test.py"
+```
+
+```
+Enter OPEN or CLOSED: CLOSED
+Sent: CLOSED
+Enter OPEN or CLOSED: OPEN
+Sent: OPEN
+Enter OPEN or CLOSED: EXIT
+```
+
+### Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `ESP32_PORT` | `COM20` | Serial port of the connected ESP32 |
+| `BAUD_RATE` | `115200` | Serial baud rate |
+| `EAR_THRESHOLD` | `0.22` | EAR value below which eyes are considered closed |
+| `CLOSED_TIME` | `3.0 s` | Duration eyes must stay closed before alarm triggers |
+| `min_detection_confidence` | `0.5` | MediaPipe face detection sensitivity |
+| `min_tracking_confidence` | `0.5` | MediaPipe landmark tracking sensitivity |
+
+### How It Works
+
+1. MediaPipe detects 468 face landmarks per frame
+2. 6 specific landmarks per eye are used to compute the **Eye Aspect Ratio (EAR)**
+3. `EAR = (vertical_1 + vertical_2) / (2 × horizontal)` — drops sharply when eyes close
+4. If EAR stays below `0.22` for **3 continuous seconds**, `CLOSED\n` is sent over serial
+5. ESP32 receives the command and activates the buzzer
+6. As soon as eyes open, `OPEN\n` is sent and the buzzer turns off
+
+---
+
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| MediaPipe | Hand landmark detection (21 keypoints) |
+| MediaPipe | Hand landmark detection (21 keypoints) + Face Mesh (468 landmarks) |
 | OpenCV | Webcam capture and frame rendering |
 | Pygame | Game window and rendering (Fruit Slice) |
 | PyAutoGUI | Simulating keyboard/mouse input (Gesture Controller) |
+| PySerial | Serial communication with ESP32 (SmartBlink Alert) |
+| ESP32 | Microcontroller driving the hardware buzzer (SmartBlink Alert) |
 | Python | Core language |
 
 ---
@@ -118,6 +194,8 @@ python Subway_surfers_hand.py
 - Works best with **good lighting** and a **plain background**
 - Make sure no other application is capturing the webcam before running
 - Press **Q** to quit the gesture controller at any time
+- For SmartBlink Alert, update `ESP32_PORT` to match your system before running
+- Use `serial_test.py` to verify ESP32 connection independently
 
 ---
 
